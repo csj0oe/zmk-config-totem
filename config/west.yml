@@ -2,10 +2,15 @@ manifest:
   remotes:
     - name: wlo2
       url-base: https://github.com/wlo2
+    - name: manna-harbour
+      url-base: https://github.com/manna-harbour
   projects:
     - name: zmk
       remote: wlo2
       revision: 69dc0f5616d2aa40061daf7ab6fa3569b4a67e68
       import: app/west.yml
+    - name: miryoku_zmk
+      remote: manna-harbour
+      revision: master
   self:
     path: config
