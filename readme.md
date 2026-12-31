@@ -99,9 +99,9 @@ boards/shields/totem/
   Kconfig.defconfig                     # Kconfig defaults: split, sleep, pointing, central, Studio
   Kconfig.shield                        # Shield detection
   totem.zmk.yml                         # Shield metadata (features: keys, studio)
-  totem.dtsi                            # Matrix transform + physical layout (ZMK Studio)
+  totem.dtsi                            # Shared matrix transform, kscan rows, physical layout
   totem.keymap                          # Miryoku QWERTY keymap
-  totem_dongle.overlay                  # Dongle: mock kscan + LED indicators
+  totem_dongle.overlay                  # Dongle: mock kscan, Studio layout keys, LEDs
   totem_left.overlay                    # Left half GPIO pins
   totem_right.overlay                   # Right half GPIO pins (mirrored)
 config/
