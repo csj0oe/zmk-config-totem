@@ -1,15 +1,16 @@
 # Copyright (c) 2022 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-if SHIELD_TOTEM_LEFT || SHIELD_TOTEM_RIGHT || SHIELD_TOTEM_DONGLE
-
-    config ZMK_SPLIT
-        default y
+if SHIELD_TOTEM_LEFT || SHIELD_TOTEM_RIGHT
 
     config ZMK_SLEEP
         default y
 
-    config ZMK_POINTING
+endif
+
+if SHIELD_TOTEM_LEFT || SHIELD_TOTEM_RIGHT || SHIELD_TOTEM_DONGLE
+
+    config ZMK_SPLIT
         default y
 
 endif
@@ -22,22 +23,19 @@ if SHIELD_TOTEM_DONGLE
     config ZMK_SPLIT_ROLE_CENTRAL
         default y
 
+    config ZMK_POINTING
+        default y
+
     config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
         default 2
-
-    config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
-        default y
 
     config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
         default y
 
-    config ZMK_STUDIO
+    config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
         default y
 
-    config BT_MAX_CONN
-        default 6
-
-    config BT_MAX_PAIRED
-        default 6
+    config ZMK_STUDIO
+        default y
 
 endif

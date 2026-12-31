@@ -96,7 +96,7 @@ then press `&studio_unlock` (right inner bottom row of Fun layer).
 ```
 build.yaml                              # Build matrix for GitHub Actions
 boards/shields/totem/
-  Kconfig.defconfig                     # Kconfig: name, split, sleep, battery, mouse, studio
+  Kconfig.defconfig                     # Kconfig defaults: split, sleep, pointing, central, Studio
   Kconfig.shield                        # Shield detection
   totem.zmk.yml                         # Shield metadata (features: keys, studio)
   totem.dtsi                            # Matrix transform + physical layout (ZMK Studio)

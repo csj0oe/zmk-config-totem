@@ -127,7 +127,7 @@ MB1 = left click (middle thumb), MB2 = right click (inner thumb), MB3 = middle c
 2. Press `UNLK` (right inner bottom row)
 3. Open **https://zmk.studio** in Chrome/Edge (USB) or use native app (BLE on Linux)
 
-Studio auto-locks after ~8 min idle or on disconnect.
+Studio auto-locks after ~10 min idle or on disconnect.
 
 ---
 
