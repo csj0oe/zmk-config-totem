@@ -54,6 +54,26 @@
 };
 
 / {
+    chosen {
+        zmk,battery-proxy = &battery_proxy;
+    };
+
+    // One child per split part, central first. The halves follow in pairing
+    // order, which firmware cannot know, so the host identifies them.
+    battery_proxy: battery_proxy {
+        compatible = "zmk,battery-proxy";
+
+        dongle {
+            hidden;
+        };
+        half_1 {
+            display-name = "Half 1";
+        };
+        half_2 {
+            display-name = "Half 2";
+        };
+    };
+
     // Mock kscan for the dongle
     mock_kscan: mock_kscan_0 {
         compatible = "zmk,kscan-mock";

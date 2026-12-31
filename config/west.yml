@@ -1,11 +1,11 @@
 manifest:
   remotes:
-    - name: genteure
-      url-base: https://github.com/Genteure
+    - name: wlo2
+      url-base: https://github.com/wlo2
   projects:
     - name: zmk
-      remote: genteure
-      revision: feat/battery-reporting
+      remote: wlo2
+      revision: 69dc0f5616d2aa40061daf7ab6fa3569b4a67e68
       import: app/west.yml
   self:
     path: config
