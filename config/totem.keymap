@@ -6,5 +6,5 @@
 #define MIRYOKU_TAP_QWERTY
 //#define MIRYOKU_NAV_VI
 
-#include "../miryoku/mapping/38/totem.h"
-#include "../miryoku/miryoku.dtsi"
+#include "../miryoku_zmk/miryoku/mapping/38/totem.h"
+#include "../miryoku_zmk/miryoku/miryoku.dtsi"
