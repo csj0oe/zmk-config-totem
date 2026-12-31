@@ -5,7 +5,8 @@
 [ZMK Studio](https://zmk.studio/)
 
 TOTEM is a 38-key column-staggered wireless split keyboard powered by two
-[Seeed XIAO BLE](https://wiki.seeedstudio.com/XIAO_BLE/) (nRF52840) controllers.
+[Seeed XIAO BLE](https://wiki.seeedstudio.com/XIAO_BLE/) (nRF52840) controllers,
+with an XIAO BLE USB dongle as the central.
 
 ---
 
@@ -54,6 +55,21 @@ Tap for the primary key, hold to activate the named layer.
 | 6   | **Fun**      | Hold `Del`        | F-keys, Print Screen, `studio_unlock`           |
 | 7-9 | _(reserved)_ | --                | Extra layers available in ZMK Studio            |
 
+### LED indicators
+
+The dongle's XIAO BLE onboard RGB LED shows host lock states using ZMK's HID
+indicator support:
+
+| LED   | Indicator   |
+| ----- | ----------- |
+| Red   | Caps Lock   |
+| Green | Num Lock    |
+| Blue  | Scroll Lock |
+
+If you connect the dongle over Bluetooth and indicators do not appear after
+flashing, remove the keyboard from the host and pair it again so the host
+refreshes its cached HID report descriptor.
+
 ---
 
 ## ZMK Studio
@@ -66,8 +82,8 @@ then press `&studio_unlock` (right inner bottom row of Fun layer).
 
 **Connection:**
 
-- **USB:** plug in the left half, open [zmk.studio](https://zmk.studio/) in Chrome/Edge.
-- **BLE (Linux only):** connect wirelessly via the Chrome/Edge web app or native Linux app.
+- **USB:** plug in the dongle, open [zmk.studio](https://zmk.studio/) in Chrome/Edge.
+- **BLE (Linux only):** connect wirelessly to the dongle via the Chrome/Edge web app or native Linux app.
 
 > **Note:** Once you save changes in Studio, edits to `totem.keymap` won't apply
 > until you do **"Restore Stock Settings"** in Studio.
@@ -79,17 +95,20 @@ then press `&studio_unlock` (right inner bottom row of Fun layer).
 
 ```
 build.yaml                              # Build matrix for GitHub Actions
+boards/shields/totem/
+  Kconfig.defconfig                     # Kconfig: name, split, sleep, battery, mouse, studio
+  Kconfig.shield                        # Shield detection
+  totem.zmk.yml                         # Shield metadata (features: keys, studio)
+  totem.dtsi                            # Matrix transform + physical layout (ZMK Studio)
+  totem.keymap                          # Miryoku QWERTY keymap
+  totem_dongle.overlay                  # Dongle: mock kscan + LED indicators
+  totem_left.overlay                    # Left half GPIO pins
+  totem_right.overlay                   # Right half GPIO pins (mirrored)
 config/
   west.yml                              # ZMK source manifest (tracks main)
-  boards/shields/totem/
-    Kconfig.defconfig                   # Kconfig: name, split, sleep, battery, mouse, studio
-    Kconfig.shield                      # Shield detection
-    totem.zmk.yml                       # Shield metadata (features: keys, studio)
-    totem.dtsi                          # Matrix transform + physical layout (ZMK Studio)
-    totem.keymap                        # Miryoku QWERTY keymap
-    totem_left.overlay                  # Left half GPIO pins
-    totem_right.overlay                 # Right half GPIO pins (mirrored)
-.github/workflows/build.yml            # CI: builds firmware on every push
+zephyr/
+  module.yml                            # Zephyr module (board_root: .)
+.github/workflows/build.yml             # CI: builds firmware on every push
 ```
 
 ---
@@ -98,9 +117,10 @@ config/
 
 1. Push your changes -- GitHub Actions builds firmware automatically.
 2. Go to the **Actions** tab and download the latest `firmware.zip`.
-3. **Left half:** double-press reset, drag `totem_left-xiao_ble-zmk.uf2` onto the drive.
-4. **Right half:** double-press reset, drag `totem_right-xiao_ble-zmk.uf2` onto the drive.
-5. Flash `settings_reset-xiao_ble-zmk.uf2` to both halves to clear BLE bonds if needed.
+3. **Dongle:** double-press reset, drag `totem_dongle-*.uf2` onto the drive.
+4. **Left half:** double-press reset, drag `totem_left-*.uf2` onto the drive.
+5. **Right half:** double-press reset, drag `totem_right-*.uf2` onto the drive.
+6. Flash `settings_reset-*.uf2` to every controller to clear BLE bonds if needed, then reflash the normal firmware.
 
 ## Useful links
 

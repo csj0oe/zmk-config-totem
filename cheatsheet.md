@@ -131,9 +131,16 @@ Studio auto-locks after ~8 min idle or on disconnect.
 
 ---
 
+## Dongle LEDs
+
+The XIAO BLE RGB LED on the dongle shows host lock states:
+red = Caps Lock, green = Num Lock, blue = Scroll Lock.
+
+---
+
 ## Flashing
 
 1. Push changes to GitHub → Actions builds automatically
 2. Download `firmware.zip` from the Actions tab
-3. Double-press reset on each half → drag `.uf2` file onto the drive
-4. Flash `settings_reset` to both halves to clear BT bonds if needed
+3. Double-press reset on the dongle and each half → drag the matching `.uf2` file onto the drive
+4. Flash `settings_reset` to every controller to clear BT bonds if needed, then reflash the normal firmware
