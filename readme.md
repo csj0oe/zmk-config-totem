@@ -96,17 +96,18 @@ then press `&studio_unlock` (right inner bottom row of Fun layer).
 ```
 build.yaml                              # Build matrix for GitHub Actions
 boards/shields/totem/
-  Kconfig.defconfig                     # Kconfig defaults: split, sleep, pointing, central, Studio, battery proxy
-  Kconfig.shield                        # Shield detection
+  Kconfig.shield                        # Required shield discovery; defines SHIELD_TOTEM_*
   totem.zmk.yml                         # Shield metadata (features: keys, studio)
   totem.dtsi                            # Shared matrix transform, kscan rows, physical layout
   totem_battery.dtsi                    # Half charger status (P0.17)
-  totem.keymap                          # Miryoku QWERTY keymap
   totem_dongle.overlay                  # Dongle: mock kscan, Studio layout keys, LEDs
   totem_left.overlay                    # Left half GPIO pins
   totem_right.overlay                   # Right half GPIO pins (mirrored)
 config/
   west.yml                              # ZMK manifest (pins wlo2 fork for battery reporting)
+  totem.keymap                          # Miryoku QWERTY keymap (shared by left/right/dongle)
+  totem.conf                            # Shared settings: split, sleep, experimental BLE
+  totem_dongle.conf                     # Dongle settings: central, battery proxy, USB HID, Studio
 zephyr/
   module.yml                            # Zephyr module (board_root: .)
 .github/workflows/build.yml             # CI: builds firmware on every push
