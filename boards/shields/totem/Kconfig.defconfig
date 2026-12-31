@@ -28,6 +28,9 @@ if SHIELD_TOTEM_DONGLE
     config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
         default y
 
+    config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+        default y
+
     config ZMK_BATTERY_PROXY
         default y
 
@@ -42,9 +45,6 @@ if SHIELD_TOTEM_DONGLE
 
     config USB_HID_DEVICE_COUNT
         default 3
-
-    config ZMK_BATTERY_REPORTING_BLE
-        default n
 
     config ZMK_POINTING
         default y
