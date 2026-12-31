@@ -6,14 +6,10 @@ if SHIELD_TOTEM_LEFT || SHIELD_TOTEM_RIGHT || SHIELD_TOTEM_DONGLE
     config ZMK_SPLIT
         default y
 
-    config ZMK_BLE_EXPERIMENTAL_FEATURES
+    config ZMK_SLEEP
         default y
 
-endif
-
-if SHIELD_TOTEM_LEFT || SHIELD_TOTEM_RIGHT
-
-    config ZMK_SLEEP
+    config ZMK_BLE_EXPERIMENTAL_FEATURES
         default y
 
 endif
